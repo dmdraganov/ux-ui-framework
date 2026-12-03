@@ -37,14 +37,14 @@ def prepare(staging, skill_names, paths, local_only):
             if installed.is_dir():
                 shutil.copytree(installed, staging / SKILLS / name)
     subprocess.run(
-        ["npx", "--prefer-offline", "--yes", "skills@1.9.0",
+        ["npx", "--prefer-online", "--yes", "skills@1.9.1",
          "install", "--frozen-lockfile", "--agent", "codex"],
         cwd=staging, check=True,
     )
     uipro = staging / "uipro"
     uipro.mkdir()
     subprocess.run(
-        ["npx", "--prefer-offline", "--yes", "ui-ux-pro-max-cli@2.15.0", "init", "--ai", "codex"],
+        ["npx", "--prefer-online", "--yes", "ui-ux-pro-max-cli@2.15.0", "init", "--ai", "codex"],
         cwd=uipro, check=True,
     )
     shutil.move(uipro / SKILLS / "ui-ux-pro-max", staging / SKILLS / "ui-ux-pro-max")

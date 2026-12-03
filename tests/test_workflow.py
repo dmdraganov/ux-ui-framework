@@ -29,8 +29,8 @@ from pathlib import Path
 import sys
 
 args = sys.argv[1:]
-assert args[:2] == ["--prefer-offline", "--yes"]
-if args[2] == "skills@1.9.0":
+assert args[:2] == ["--prefer-online", "--yes"]
+if args[2] == "skills@1.9.1":
     assert args[3:] == ["install", "--frozen-lockfile", "--agent", "codex"]
     names = json.loads(Path("skills-lock.json").read_text())["skills"]
 else:
